@@ -1,0 +1,32 @@
+name: Synthetic-fixture tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt coverage
+      - run: coverage run --source=claims_xai -m unittest discover -s tests -v
+      - run: coverage report -m
+  extensions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-full.txt coverage
+      - run: python -m coverage run --branch --source=claims_xai -m unittest discover -s tests -v
+      - run: python -m coverage report -m --fail-under=85
+      - run: python -m claims_xai demo --out data/fixture.csv --rows 500
+      - run: python -m claims_xai train --csv data/fixture.csv --kind generated_demo --out runs/fixture --models lr dt rf svm xgb --balance smotenc --quick --folds 3 --boot 20
+      - run: python -m claims_xai explain --csv data/fixture.csv --run runs/fixture --max-rows 20

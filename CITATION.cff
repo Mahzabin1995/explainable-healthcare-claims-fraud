@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the original article and identify this repository separately as a subsequent research implementation."
+title: "Explainable healthcare claims analytics: companion implementation"
+type: software
+authors:
+  - name: "Companion implementation contributors (see repository history)"
+preferred-citation:
+  type: article
+  title: "Explainable AI-Driven Business Intelligence for Detecting Fraud in Home Healthcare Claims"
+  authors:
+    - family-names: Islam
+      given-names: Nishat Margia
+    - family-names: Yasin
+      given-names: Mohammad
+    - family-names: Rahman
+      given-names: Rashedur
+    - family-names: Rahman
+      given-names: Mahzabin Binte
+  journal: "American Journal of Technology Advancement"
+  year: 2026
+  volume: 3
+  issue: 7
+  start: 54
+  end: 78
+  doi: 10.31149/ajta.v3i7.4281
+  url: https://semantjournals.org/index.php/AJTA/article/view/4281

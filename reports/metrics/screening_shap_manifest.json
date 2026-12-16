@@ -1,0 +1,9 @@
+{
+  "dataset_sha256": "5031a157327e6a64e3dbb5ebddc90f44d4e73fc529ceb2fa39bb65a05b593365",
+  "model": "rf",
+  "output": "positive-class probability",
+  "sample_rows": 200,
+  "local_index": 507,
+  "max_additivity_error": 4.101999989680749e-12,
+  "data_kind": "kaggle_synthetic"
+}

@@ -1,0 +1,74 @@
+{
+  "data_kind": "kaggle_synthetic",
+  "dataset_sha256": "5031a157327e6a64e3dbb5ebddc90f44d4e73fc529ceb2fa39bb65a05b593365",
+  "created_utc": "2026-12-16T04:31:19.550143+00:00",
+  "python": "3.11.9",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.2.0",
+    "shap": "0.49.1"
+  },
+  "configuration": {
+    "seed": 42,
+    "stage": "screening",
+    "balance": "weighted",
+    "cv_folds": 5,
+    "quick": false,
+    "feature_selection": false,
+    "numeric_features": [
+      "Patient_Age",
+      "Claim_Amount",
+      "Days_Between_Service_and_Claim",
+      "Prior_Visits_12m"
+    ],
+    "categorical_features": [
+      "Patient_Gender",
+      "Diagnosis_Code",
+      "Procedure_Code",
+      "Insurance_Type",
+      "Provider_Specialty",
+      "Patient_State",
+      "Submission_Month",
+      "Submission_Year"
+    ],
+    "split": {
+      "strategy": "temporal",
+      "train_rows": 8000,
+      "test_rows": 2000,
+      "train_fraud": 677,
+      "test_fraud": 152,
+      "provider_overlap": 299
+    }
+  },
+  "models": [
+    "lr",
+    "dt",
+    "rf",
+    "svm",
+    "xgb"
+  ],
+  "bootstrap_resamples": 500,
+  "outputs": {
+    "bi_claim_amount.png": "c32297d66b474d22114b2ac7d1e07cc6158c43c0badaf2ad65934ec4cce81821",
+    "bi_insurance.png": "c9e57831112a693179d2fbf5cd112ececfdd371f53d788f885af45ac9b7d03eb",
+    "bi_specialty.png": "2ac54249527474068d367fbf56a14c7e1796c2a15f76191b08e7107ddb646905",
+    "bi_status.png": "fe90ff02718b5837b77c7120344d53ed002da70a0ba428d6142f85b971b9521a",
+    "bi_summary.csv": "4659a89841bca05449109c90ac5514f576ffa7db0874123f80b2e18f66bd8a1f",
+    "calibration.png": "a6d0e2afbb330a7ce6fa221dd356a3e3b02eefc6d1424d3a883351765a28430e",
+    "confusion.png": "3faf60555978c71ef1589519f28dae87671eb146cb9336052ddadb9caa96af5b",
+    "metrics.json": "3e932c2578a639178571eb809137b5f60f64b5bb8269089783af342680ad8dfc",
+    "pr.png": "7d545604d5967bad8b77fe4f1bb3b30153ff1ecc33a4f9439468d82c19e5c491",
+    "predictions.csv": "f71fecea5ace475deed36b162d3a42e1369083613ab795dcf7292066f86ffeac",
+    "rf.joblib": "0f261c77d0798855643ccbcb8e86743e7cb80e52c3be7aafc32008aa78948fda",
+    "rf_importance.csv": "ff435b11206b7234fb077365f3f3d58c2c03542e6e00e62cf5c82408b33a46a0",
+    "rf_importance.png": "79b4852f9527ccdde85d8839834a9390acdc966bfbcb208553462819ac6f0ac8",
+    "roc.png": "d43e4b8034137ae6eafa46f874fc4a310adde6574bad8395943b613249c30ea8",
+    "split_indices.csv": "e3eaee4d8950210ba0be802fb7ff914cc48ec6766ed436ee7a7c454d8401e155",
+    "xgb.joblib": "3ccc75568ef901cf7fc91f06f5c63ff04a32072e10e030e8d1fe2b3c642eb552"
+  }
+}
